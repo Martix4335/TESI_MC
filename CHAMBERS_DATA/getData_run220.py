@@ -50,6 +50,10 @@ for k in range(iterations):
     if Data_matrix[i,j]==0:
         Data_matrix[i,j]=A[k,2]    
     
+print("Parte 1\n")
+
+
+
 #Si crea una copia della matrice dati con i dati non puliti in caso fosse necessario un utilizzo in seguito 
 Data_copy0=np.copy(Data_matrix)
 
@@ -123,7 +127,9 @@ triggers=int(Data_matrix.shape[1])
 analized=int(np.sum(hit))
 
 #Calcolo dell'efficienza della camera
-efiiciency=analized/triggers
+efficiency=analized/triggers
+
+print(f"Efficiency: {efficiency:.4f}\n")
 
 #Si determinano il numero di hit per singolo canale
 hit48=np.sum(ch48!=0)
@@ -138,6 +144,11 @@ hit55=np.sum(ch55!=0)
 ch_list=[48,49,50,51,52,53,54,55]
 hit_list=[hit48,hit49,hit50,hit51,hit52,hit53,hit54,hit55]
 
+print("Hit per canale")
+
+for i in range(len(ch_list)):
+    print(f"{ch_list[i]:d}: {hit_list[i]:d}")
+print("")
 
 #Si disegna l'istogramma in cui si fappresenta il numero di hit in funzione del canale
 plt.figure()
@@ -177,7 +188,6 @@ p036 = [counts36.max(), np.mean(data36), np.std(data36)]
 popt36, pcov36 = curve_fit(G, centers36, counts36, p0=p036,sigma=np.sqrt(counts36.max()))
 A_fit36, mu_fit36, sigma_fit36 = popt36
 perr36 = np.sqrt(np.diag(pcov36))   
-
 #Disegno la curva del fit
 x36 = np.linspace(edges36[0], edges36[-1], 500)
 plt.plot(x36, G(x36, *popt36), 'r-', lw=2)
@@ -186,6 +196,12 @@ plt.ylabel("Counts")
 plt.grid(True,"both")
 plt.show()
 #Lo stesso ragionamento è applicato agli isotgrammi successivi
+
+print("Fit gaussiano del trigger (ch36)")
+print(f"Fattore di scala: ({A_fit36:.4f} ± {perr36[0]:.4f})")
+print(f"Media: ({mu_fit36:.4f} ± {perr36[1]:.4f})")
+print(f"Std: ({sigma_fit36:.4f} ± {perr36[2]:.4f})")
+print("")
 
 #Dai canali elimino le caselle in cui non vi è stato inserito un valore (dove negli array si ha 0 nella casella)
 ch48_cleaned=np.delete(ch48,np.where(ch48==0))
@@ -249,6 +265,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch48")
+print(f"Fattore di scala: ({A_fit48:.4f} ± {perr48[0]:.4f})")
+print(f"Media: ({mu_fit48:.4f} ± {perr48[1]:.4f})")
+print(f"Std: ({sigma_fit48:.4f} ± {perr48[2]:.4f})")
+print("")
+
 plt.subplot(242)
 plt.title("CH 49")
 counts49, edges49, patches49 = plt.hist(hist_ch49, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -268,6 +290,12 @@ plt.plot(x49, G(x49, *popt49), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch49")
+print(f"Fattore di scala: ({A_fit49:.4f} ± {perr49[0]:.4f})")
+print(f"Media: ({mu_fit49:.4f} ± {perr49[1]:.4f})")
+print(f"Std: ({sigma_fit49:.4f} ± {perr49[2]:.4f})")
+print("")
 
 plt.subplot(243)
 plt.title("CH 50")
@@ -289,6 +317,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch50")
+print(f"Fattore di scala: ({A_fit50:.4f} ± {perr50[0]:.4f})")
+print(f"Media: ({mu_fit50:.4f} ± {perr50[1]:.4f})")
+print(f"Std: ({sigma_fit50:.4f} ± {perr50[2]:.4f})")
+print("")
+
 plt.subplot(244)
 plt.title("CH 51")
 counts51, edges51, patches51 = plt.hist(hist_ch51, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -308,6 +342,12 @@ plt.plot(x51, G(x51, *popt51), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch51")
+print(f"Fattore di scala: ({A_fit51:.4f} ± {perr51[0]:.4f})")
+print(f"Media: ({mu_fit51:.4f} ± {perr51[1]:.4f})")
+print(f"Std: ({sigma_fit51:.4f} ± {perr51[2]:.4f})")
+print("")
 
 plt.subplot(245)
 plt.title("CH 52")
@@ -329,6 +369,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch52")
+print(f"Fattore di scala: ({A_fit52:.4f} ± {perr52[0]:.4f})")
+print(f"Media: ({mu_fit52:.4f} ± {perr52[1]:.4f})")
+print(f"Std: ({sigma_fit52:.4f} ± {perr52[2]:.4f})")
+print("")
+
 plt.subplot(246)
 plt.title("CH 53")
 counts53, edges53, patches53 = plt.hist(hist_ch53, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -348,6 +394,12 @@ plt.plot(x53, G(x53, *popt53), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch53")
+print(f"Fattore di scala: ({A_fit53:.4f} ± {perr53[0]:.4f})")
+print(f"Media: ({mu_fit53:.4f} ± {perr53[1]:.4f})")
+print(f"Std: ({sigma_fit53:.4f} ± {perr53[2]:.4f})")
+print("")
 
 plt.subplot(247)
 plt.title("CH 54")
@@ -369,6 +421,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch54")
+print(f"Fattore di scala: ({A_fit54:.4f} ± {perr54[0]:.4f})")
+print(f"Media: ({mu_fit54:.4f} ± {perr54[1]:.4f})")
+print(f"Std: ({sigma_fit54:.4f} ± {perr54[2]:.4f})")
+print("")
+
 plt.subplot(248)
 plt.title("CH 55")
 counts55, edges55, patches55 = plt.hist(hist_ch55, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -389,9 +447,17 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch50")
+print(f"Fattore di scala: ({A_fit55:.4f} ± {perr55[0]:.4f})")
+print(f"Media: ({mu_fit55:.4f} ± {perr55[1]:.4f})")
+print(f"Std: ({sigma_fit55:.4f} ± {perr55[2]:.4f})")
+print("")
+
 plt.show()
 
 #####################################################################################################################
+
+print("Parte 2\n")
 
 #In questo caso oltre la pulizia iniziale si eliminano gli eventi in cui più camere inviano un segnale 
 #nello stesso evento
@@ -445,7 +511,9 @@ hitb=np.logical_or(Hit1b,Hit2b)
 triggersb=int(Data_matrix.shape[1])
 analizedb=int(np.sum(hitb))
 
-efiiciencyb=analizedb/triggersb
+efficiencyb=analizedb/triggersb
+
+print(f"Efficiency: {efficiencyb:.4f}\n")
 
 hit48b=np.sum(ch48b!=0)
 hit49b=np.sum(ch49b!=0)
@@ -458,6 +526,12 @@ hit55b=np.sum(ch55b!=0)
 
 ch_listb=[48,49,50,51,52,53,54,55]
 hit_listb=[hit48b,hit49b,hit50b,hit51b,hit52b,hit53b,hit54b,hit55b]
+
+print("Hit per canale")
+
+for i in range(len(ch_list)):
+    print(f"{ch_listb[i]:<d}: {hit_listb[i]:>d}")
+print("")
 
 plt.figure()
 plt.title("Event Counts b")
@@ -490,6 +564,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 plt.show()
+
+print("Fit gaussiano del trigger (ch36)")
+print(f"Fattore di scala: ({A_fit36b:.4f} ± {perr36b[0]:.4f})")
+print(f"Media: ({mu_fit36b:.4f} ± {perr36b[1]:.4f})")
+print(f"Std: ({sigma_fit36b:.4f} ± {perr36b[2]:.4f})")
+print("")
 
 ch48b_cleaned=np.delete(ch48b,np.where(ch48b==0))
 T_m_48b=np.delete(T_mb,np.where(ch48b==0))
@@ -547,6 +627,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch48")
+print(f"Fattore di scala: ({A_fit48b:.4f} ± {perr48b[0]:.4f})")
+print(f"Media: ({mu_fit48b:.4f} ± {perr48b[1]:.4f})")
+print(f"Std: ({sigma_fit48b:.4f} ± {perr48b[2]:.4f})")
+print("")
+
 plt.subplot(242)
 plt.title("CH 49b")
 counts49b, edges49b, patches49b = plt.hist(hist_ch49b, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -566,6 +652,12 @@ plt.plot(x49b, G(x49b, *popt49b), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch49")
+print(f"Fattore di scala: ({A_fit49b:.4f} ± {perr49b[0]:.4f})")
+print(f"Media: ({mu_fit49b:.4f} ± {perr49b[1]:.4f})")
+print(f"Std: ({sigma_fit49b:.4f} ± {perr49b[2]:.4f})")
+print("")
 
 plt.subplot(243)
 plt.title("CH 50b")
@@ -587,6 +679,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch50")
+print(f"Fattore di scala: ({A_fit50b:.4f} ± {perr50b[0]:.4f})")
+print(f"Media: ({mu_fit50b:.4f} ± {perr50b[1]:.4f})")
+print(f"Std: ({sigma_fit50b:.4f} ± {perr50b[2]:.4f})")
+print("")
+
 plt.subplot(244)
 plt.title("CH 51b")
 counts51b, edges51b, patches51b = plt.hist(hist_ch51b, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -606,6 +704,12 @@ plt.plot(x51b, G(x51b, *popt51b), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch51")
+print(f"Fattore di scala: ({A_fit51b:.4f} ± {perr51b[0]:.4f})")
+print(f"Media: ({mu_fit51b:.4f} ± {perr51b[1]:.4f})")
+print(f"Std: ({sigma_fit51b:.4f} ± {perr51b[2]:.4f})")
+print("")
 
 plt.subplot(245)
 plt.title("CH 52b")
@@ -627,6 +731,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch52")
+print(f"Fattore di scala: ({A_fit52b:.4f} ± {perr52b[0]:.4f})")
+print(f"Media: ({mu_fit52b:.4f} ± {perr52b[1]:.4f})")
+print(f"Std: ({sigma_fit52b:.4f} ± {perr52b[2]:.4f})")
+print("")
+
 plt.subplot(246)
 plt.title("CH 53b")
 counts53b, edges53b, patches53b = plt.hist(hist_ch53b, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -646,6 +756,12 @@ plt.plot(x53b, G(x53b, *popt53b), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch53")
+print(f"Fattore di scala: ({A_fit53b:.4f} ± {perr53b[0]:.4f})")
+print(f"Media: ({mu_fit53b:.4f} ± {perr53b[1]:.4f})")
+print(f"Std: ({sigma_fit53b:.4f} ± {perr53b[2]:.4f})")
+print("")
 
 plt.subplot(247)
 plt.title("CH 54b")
@@ -667,6 +783,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch54")
+print(f"Fattore di scala: ({A_fit54b:.4f} ± {perr54b[0]:.4f})")
+print(f"Media: ({mu_fit54b:.4f} ± {perr54b[1]:.4f})")
+print(f"Std: ({sigma_fit54b:.4f} ± {perr54b[2]:.4f})")
+print("")
+
 plt.subplot(248)
 plt.title("CH 55b")
 counts55b, edges55b, patches55b = plt.hist(hist_ch55b, 50,range=(-50,100), edgecolor="black",linewidth=1, alpha=1)
@@ -687,9 +809,17 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch55")
+print(f"Fattore di scala: ({A_fit55b:.4f} ± {perr55b[0]:.4f})")
+print(f"Media: ({mu_fit55b:.4f} ± {perr55b[1]:.4f})")
+print(f"Std: ({sigma_fit55b:.4f} ± {perr55b[2]:.4f})")
+print("")
+
 plt.show()
 
 #################################################################################################################
+
+print("Parte 3\n")
 
 #In questo caso a partire dalla matrice dopo la prima pulizia eliminiamo i dati per cui i tempi riportati non sono
 #nel range (-20,40)
@@ -809,6 +939,8 @@ analizedc=int(np.sum(hitc))
 
 efiiciencyc=analizedc/triggersc
 
+print(f"Efficiency: {efficiency:.4f}\n")
+
 hit48c=np.sum(ch48c!=0)
 hit49c=np.sum(ch49c!=0)
 hit50c=np.sum(ch50c!=0)
@@ -820,6 +952,12 @@ hit55c=np.sum(ch55c!=0)
 
 ch_listc=[48,49,50,51,52,53,54,55]
 hit_listc=[hit48c,hit49c,hit50c,hit51c,hit52c,hit53c,hit54c,hit55c]
+
+print("Hit per canale")
+
+for i in range(len(ch_list)):
+    print(f"{ch_listc[i]:d}: {hit_listc[i]:d}")
+print("")
 
 plt.figure()
 plt.title("Event Counts c")
@@ -852,6 +990,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 plt.show()
+
+print("Fit gaussiano del trigger (ch36)")
+print(f"Fattore di scala: ({A_fit36c:.4f} ± {perr36c[0]:.4f})")
+print(f"Media: ({mu_fit36c:.4f} ± {perr36c[1]:.4f})")
+print(f"Std: ({sigma_fit36c:.4f} ± {perr36c[2]:.4f})")
+print("")
 
 ch48c_cleaned=np.delete(ch48c,np.where(ch48c==0))
 T_m_48c=np.delete(T_mc,np.where(ch48c==0))
@@ -908,6 +1052,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch48")
+print(f"Fattore di scala: ({A_fit48c:.4f} ± {perr48c[0]:.4f})")
+print(f"Media: ({mu_fit48c:.4f} ± {perr48c[1]:.4f})")
+print(f"Std: ({sigma_fit48c:.4f} ± {perr48c[2]:.4f})")
+print("")
+
 plt.subplot(242)
 plt.title("CH 49c")
 counts49c, edges49c, patches49c = plt.hist(hist_ch49c, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -927,6 +1077,12 @@ plt.plot(x49c, G(x49c, *popt49c), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch49")
+print(f"Fattore di scala: ({A_fit49c:.4f} ± {perr49c[0]:.4f})")
+print(f"Media: ({mu_fit49c:.4f} ± {perr49c[1]:.4f})")
+print(f"Std: ({sigma_fit49c:.4f} ± {perr49c[2]:.4f})")
+print("")
 
 plt.subplot(243)
 plt.title("CH 50c")
@@ -948,6 +1104,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch50")
+print(f"Fattore di scala: ({A_fit50c:.4f} ± {perr50c[0]:.4f})")
+print(f"Media: ({mu_fit50c:.4f} ± {perr50c[1]:.4f})")
+print(f"Std: ({sigma_fit50c:.4f} ± {perr50c[2]:.4f})")
+print("")
+
 plt.subplot(244)
 plt.title("CH 51c")
 counts51c, edges51c, patches51c = plt.hist(hist_ch51c, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -967,6 +1129,12 @@ plt.plot(x51c, G(x51c, *popt51c), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch51")
+print(f"Fattore di scala: ({A_fit51c:.4f} ± {perr51c[0]:.4f})")
+print(f"Media: ({mu_fit51c:.4f} ± {perr51c[1]:.4f})")
+print(f"Std: ({sigma_fit51c:.4f} ± {perr51c[2]:.4f})")
+print("")
 
 plt.subplot(245)
 plt.title("CH 52c")
@@ -989,6 +1157,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch52")
+print(f"Fattore di scala: ({A_fit52c:.4f} ± {perr52c[0]:.4f})")
+print(f"Media: ({mu_fit52c:.4f} ± {perr52c[1]:.4f})")
+print(f"Std: ({sigma_fit52c:.4f} ± {perr52c[2]:.4f})")
+print("")
+
 plt.subplot(246)
 plt.title("CH 53c")
 counts53c, edges53c, patches53c = plt.hist(hist_ch53c, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -1008,6 +1182,12 @@ plt.plot(x53c, G(x53c, *popt53c), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch53")
+print(f"Fattore di scala: ({A_fit53c:.4f} ± {perr53c[0]:.4f})")
+print(f"Media: ({mu_fit53c:.4f} ± {perr53c[1]:.4f})")
+print(f"Std: ({sigma_fit53c:.4f} ± {perr53c[2]:.4f})")
+print("")
 
 plt.subplot(247)
 plt.title("CH 54c")
@@ -1029,6 +1209,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch54")
+print(f"Fattore di scala: ({A_fit54c:.4f} ± {perr54c[0]:.4f})")
+print(f"Media: ({mu_fit54c:.4f} ± {perr54c[1]:.4f})")
+print(f"Std: ({sigma_fit54c:.4f} ± {perr54c[2]:.4f})")
+print("")
+
 plt.subplot(248)
 plt.title("CH 55c")
 counts55c, edges55c, patches55c = plt.hist(hist_ch55c, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -1048,9 +1234,17 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch55")
+print(f"Fattore di scala: ({A_fit55c:.4f} ± {perr55c[0]:.4f})")
+print(f"Media: ({mu_fit55c:.4f} ± {perr55c[1]:.4f})")
+print(f"Std: ({sigma_fit55c:.4f} ± {perr55c[2]:.4f})")
+print("")
+
 plt.show()
 
 #################################################################################################################
+
+print("Parte 4\n")
 
 #In questo caso a partire dalla matrice dopo la seconda pulizia, ovvero in quella con un singolo segnale dalla 
 #camera per evento, eliminiamo i dati per cui i tempi riportati non sono nel range (-20,40)
@@ -1155,7 +1349,9 @@ hitd=np.logical_or(Hit1d,Hit2d)
 triggersd=int(Data_matrix.shape[1])
 analizedd=int(np.sum(hitd))
 
-efiiciencyd=analizedd/triggersd
+efficiencyd=analizedd/triggersd
+
+print(f"Efficiency: {efficiencyd:.4f}\n")
 
 hit48d=np.sum(ch48d!=0)
 hit49d=np.sum(ch49d!=0)
@@ -1168,6 +1364,12 @@ hit55d=np.sum(ch55d!=0)
 
 ch_listd=[48,49,50,51,52,53,54,55]
 hit_listd=[hit48d,hit49d,hit50d,hit51d,hit52d,hit53d,hit54d,hit55d]
+
+print("Hit per canale")
+
+for i in range(len(ch_list)):
+    print(f"{ch_listd[i]:d}: {hit_listd[i]:d}")
+print("")
 
 plt.figure()
 plt.title("Event Counts d")
@@ -1200,6 +1402,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 plt.show()
+
+print("Fit gaussiano del trigger (ch36)")
+print(f"Fattore di scala: ({A_fit36d:.4f} ± {perr36d[0]:.4f})")
+print(f"Media: ({mu_fit36d:.4f} ± {perr36d[1]:.4f})")
+print(f"Std: ({sigma_fit36d:.4f} ± {perr36d[2]:.4f})")
+print("")
 
 ch48d_cleaned=np.delete(ch48d,np.where(ch48d==0))
 T_m_48d=np.delete(T_md,np.where(ch48d==0))
@@ -1257,6 +1465,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch48")
+print(f"Fattore di scala: ({A_fit48d:.4f} ± {perr48d[0]:.4f})")
+print(f"Media: ({mu_fit48d:.4f} ± {perr48d[1]:.4f})")
+print(f"Std: ({sigma_fit48d:.4f} ± {perr48d[2]:.4f})")
+print("")
+
 plt.subplot(242)
 plt.title("CH 49d")
 counts49d, edges49d, patches49d = plt.hist(hist_ch49d, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -1276,6 +1490,12 @@ plt.plot(x49d, G(x49d, *popt49d), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch49")
+print(f"Fattore di scala: ({A_fit49d:.4f} ± {perr49d[0]:.4f})")
+print(f"Media: ({mu_fit49d:.4f} ± {perr49d[1]:.4f})")
+print(f"Std: ({sigma_fit49d:.4f} ± {perr49d[2]:.4f})")
+print("")
 
 plt.subplot(243)
 plt.title("CH 50d")
@@ -1297,6 +1517,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch50")
+print(f"Fattore di scala: ({A_fit50d:.4f} ± {perr50d[0]:.4f})")
+print(f"Media: ({mu_fit50d:.4f} ± {perr50d[1]:.4f})")
+print(f"Std: ({sigma_fit50d:.4f} ± {perr50d[2]:.4f})")
+print("")
+
 plt.subplot(244)
 plt.title("CH 51cd")
 counts51d, edges51d, patches51d = plt.hist(hist_ch51d, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -1317,10 +1543,15 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch51")
+print(f"Fattore di scala: ({A_fit51d:.4f} ± {perr51d[0]:.4f})")
+print(f"Media: ({mu_fit51d:.4f} ± {perr51d[1]:.4f})")
+print(f"Std: ({sigma_fit51d:.4f} ± {perr51d[2]:.4f})")
+print("")
+
 plt.subplot(245)
 plt.title("CH 52d")
 counts52d, edges52d, patches52d = plt.hist(hist_ch52d, 50, edgecolor="black",linewidth=1, alpha=1)
-
 
 centers52d = 0.5 * (edges52d[:-1] + edges52d[1:])
 
@@ -1337,6 +1568,12 @@ plt.plot(x52d, G(x52d, *popt52d), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch52")
+print(f"Fattore di scala: ({A_fit52d:.4f} ± {perr52d[0]:.4f})")
+print(f"Media: ({mu_fit52d:.4f} ± {perr52d[1]:.4f})")
+print(f"Std: ({sigma_fit52d:.4f} ± {perr52d[2]:.4f})")
+print("")
 
 plt.subplot(246)
 plt.title("CH 53d")
@@ -1358,6 +1595,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch53")
+print(f"Fattore di scala: ({A_fit53d:.4f} ± {perr53d[0]:.4f})")
+print(f"Media: ({mu_fit53d:.4f} ± {perr53d[1]:.4f})")
+print(f"Std: ({sigma_fit53d:.4f} ± {perr53d[2]:.4f})")
+print("")
+
 plt.subplot(247)
 plt.title("CH 54d")
 counts54d, edges54d, patches54d = plt.hist(hist_ch54d, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -1378,6 +1621,12 @@ plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
 
+print("Fit gaussiano del ch53")
+print(f"Fattore di scala: ({A_fit54d:.4f} ± {perr54d[0]:.4f})")
+print(f"Media: ({mu_fit54d:.4f} ± {perr54d[1]:.4f})")
+print(f"Std: ({sigma_fit54d:.4f} ± {perr54d[2]:.4f})")
+print("")
+
 plt.subplot(248)
 plt.title("CH 55d")
 counts55d, edges55d, patches55d = plt.hist(hist_ch55d, 50, edgecolor="black",linewidth=1, alpha=1)
@@ -1396,5 +1645,11 @@ plt.plot(x55d, G(x55d, *popt55d), 'r-', lw=2)
 plt.xlabel("Time [$\mu s$]")
 plt.ylabel("Counts")
 plt.grid(True,"both")
+
+print("Fit gaussiano del ch53")
+print(f"Fattore di scala: ({A_fit55d:.4f} ± {perr55d[0]:.4f})")
+print(f"Media: ({mu_fit55d:.4f} ± {perr55d[1]:.4f})")
+print(f"Std: ({sigma_fit55d:.4f} ± {perr55d[2]:.4f})")
+print("")
 
 plt.show()
